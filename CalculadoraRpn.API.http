@@ -1,0 +1,61 @@
+@baseUrl = https://localhost:7000
+
+### Operadores disponibles
+GET {{baseUrl}}/api/rpn/operadores
+
+### Evaluar (resultado esperado: 14)
+POST {{baseUrl}}/api/rpn/evaluar
+Content-Type: application/json
+
+{ "expresion": "5 1 2 + 4 * + 3 -" }
+
+### Resta (resultado esperado: 6)
+POST {{baseUrl}}/api/rpn/evaluar
+Content-Type: application/json
+
+{ "expresion": "10 4 -" }
+
+### Potencia (resultado esperado: 8)
+POST {{baseUrl}}/api/rpn/evaluar
+Content-Type: application/json
+
+{ "expresion": "2 3 ^" }
+
+### División (resultado esperado: 2.5)
+POST {{baseUrl}}/api/rpn/evaluar
+Content-Type: application/json
+
+{ "expresion": "10 4 /" }
+
+### Inválida: divide entre cero (400)
+POST {{baseUrl}}/api/rpn/evaluar
+Content-Type: application/json
+
+{ "expresion": "4 0 /" }
+
+### Inválida: falta un operando (400)
+POST {{baseUrl}}/api/rpn/evaluar
+Content-Type: application/json
+
+{ "expresion": "3 +" }
+
+### Inválida: sobran valores (400)
+POST {{baseUrl}}/api/rpn/evaluar
+Content-Type: application/json
+
+{ "expresion": "1 2" }
+
+### Inválida: token desconocido (400)
+POST {{baseUrl}}/api/rpn/evaluar
+Content-Type: application/json
+
+{ "expresion": "abc" }
+
+### Historial
+GET {{baseUrl}}/api/rpn/historial
+
+### Una evaluación
+GET {{baseUrl}}/api/rpn/historial/1
+
+### Eliminar una evaluación
+DELETE {{baseUrl}}/api/rpn/historial/1
